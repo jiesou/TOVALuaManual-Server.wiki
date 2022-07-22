@@ -14,12 +14,12 @@ REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进�
 
 参数均可以直接添加在 **URL Query** 中，如：
 
-```
+```sh
 curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList?page=1&pageLength=10'
 ```
 
 也可以以 **JSON RAW** 形式放在 body 中，如：
-```
+```sh
 curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList' \
 --header 'Content-Type: application/json' \
 --data-raw '{
@@ -30,7 +30,7 @@ curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList'
 另外只有该方法可以传递结构化数据
 
 或者以 **x-www-form-urlencoded** 形式放在 body 中，如：
-```
+```sh
 curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'page=1' \
@@ -39,11 +39,35 @@ curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList'
 
 在 body 中参数的优先级高于 URL Query
 
+### 响应
+
+格式通常为
+```json
+{
+    "code": 0,
+    "message": "something..",
+    "data": {
+        "something": 0
+    }
+}
+```
+其中 `code` 能表明该请求的响应状态
+
+前端**只**应通过 `code` 来获取响应状态并反馈给用户，如果 code 在意料之外，应提示错误并反馈 `message` 中的信息。message 中的信息总是英文
+
+#### code 状态码
+
+| 数字 | 状态 |
+| :-: | - |
+| 正数或 0 | 成功 |
+| -2x | 鉴权相关错误 |
+| -3x | 请求的值超出范围或不合理等错误 |
+
 ## 获取文章列表
 
 直接向 `/getItemList` 发出请求即可
 
-```
+```sh
 curl --location --request GET 'https://BASE_URL/getItemList'
 ```
 

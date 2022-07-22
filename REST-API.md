@@ -1,6 +1,6 @@
 REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进行交互。
 
-## 在线测试
+## 测试
 为方便测试 REST API，文档给出了 curl 命令示例，示例针对类 unix 平台（macOS、Linux 等）编写，直接粘贴至 Windows 平台 cmd.exe 很可能无法工作。 例如，curl 命令示例中的 shell 换行符（\）在 cmd.exe 中是目录分隔符。 Windows 平台建议使用 Postman 等客户端测试。 Postman 可直接导入 curl 命令。
 
 ## Base URL
@@ -48,5 +48,5 @@ curl --location --request GET 'https://BASE_URL/getItemList'
 
 ### 分页
 
-可以添加 `page` 参数来指定页数
-添加 `pageLength` 参数来指定页面长数，限制 1~50
+可以添加 `page` 参数来指定页数，**起始值下标为 0**
+添加 `pageLength` 参数来指定页面长数，默认 10，限制 1~50

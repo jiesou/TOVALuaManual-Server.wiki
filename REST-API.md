@@ -5,7 +5,8 @@ REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进�
 
 ## Base URL
 
-生产环境 main 分支 `https://tovalua-jiecs.vercel.app/api/`, 测试环境 dev 分支 `https://tovalua-jiecs-dev.vercel.app/api/`
+生产环境 main 分支 `https://tovalua-jiecs.vercel.app/api/`
+测试环境 dev 分支 `https://tovalua-jiecs-dev.vercel.app/api/`
 
 ## 格式
 
@@ -49,4 +50,5 @@ curl --location --request GET 'https://BASE_URL/getItemList'
 ### 分页
 
 可以添加 `page` 参数来指定页数，**起始值下标为 0**
+
 添加 `pageLength` 参数来指定页面长数，默认 10，限制 1~50

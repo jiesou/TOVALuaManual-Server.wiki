@@ -12,7 +12,7 @@ REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进�
 
 ### 请求
 
-参数均可以直接添加在 **URL Query** 中，如：
+一般参数均可以直接添加在 **URL Query** 中，如：
 
 ```sh
 curl --location --request GET 'https://alua.deta.dev/api/item/list?page=1&pageLength=10'
@@ -38,6 +38,12 @@ curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 ```
 
 在 body 中参数的优先级高于 URL Query
+
+#### 鉴权
+
+密码和用户 ID 需要明文放在 `headers` 中
+
+关于明文的安全性你可以相信 https，Deta 全都是强制 https 的
 
 ### 响应
 
@@ -67,7 +73,7 @@ curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 
 ### 获取列表
 
-直接向 `/item/list` 发出请求即可
+`/item/list`
 
 ```sh
 curl --location --request GET 'https://BASE_URL/item/list'
@@ -78,3 +84,29 @@ curl --location --request GET 'https://BASE_URL/item/list'
 可以添加 `page` 参数来指定页数，**起始值下标为 0**
 
 添加 `pageLength` 参数来指定页面长数，默认 10，限制 1~50
+
+## 用户
+
+目前本项目的用户系统没有考虑做设备限制，直接在 `herders` 中传递密码和用户 ID 即可
+
+### 创建
+
+`/user/create`
+
+```sh
+curl --location --request GET 'https://BASE_URL/api/user/create?nick=LALALA&email: someone@example.com' \
+--header 'password: 123456'
+```
+
+`password` 需要放到 headers 中，`nick` 昵称和 `email` 邮箱作为一般参数传递
+
+#### 响应
+
+##### code 状态
+
+| 数字 | 状态 |
+| :-: | - |
+| 0 | 创建成功，需验证邮箱 |
+| -31 | 请求昵称非法 |
+| -32 | 请求邮箱非法 |
+| -33 | 请求密码非法 |

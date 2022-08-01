@@ -61,13 +61,14 @@ curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 
 前端**只**应通过 `code` 来获取响应状态并反馈给用户，如果 code 在意料之外，应提示错误并反馈 `message` 中的信息。message 中的信息总是英文
 
-#### code 状态码
+#### code 状态
 
 | 数字 | 状态 |
 | :-: | - |
 | 正数或 0 | 成功 |
 | -2x | 鉴权相关错误 |
 | -3x | 请求的值超出范围或不合理等错误 |
+| -4x | 请求的值与后端数据冲突 |
 
 ## 文章
 

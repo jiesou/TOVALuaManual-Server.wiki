@@ -5,8 +5,8 @@ REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进�
 
 ## Base URL
 
-生产环境 main 分支 `https://tovalua-jiecs.vercel.app/api/`
-测试环境 dev 分支 `https://tovalua-jiecs-dev.vercel.app/api/`
+生产环境 main 分支 `https://alua.deta.dev/api/`
+测试环境 dev 分支 `https://alua-dev.deta.dev/api/`
 
 ## 格式
 
@@ -15,12 +15,12 @@ REST API 可以让你用任何支持发送 HTTP 请求的设备来与后端进�
 参数均可以直接添加在 **URL Query** 中，如：
 
 ```sh
-curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList?page=1&pageLength=10'
+curl --location --request GET 'https://alua.deta.dev/api/item/list?page=1&pageLength=10'
 ```
 
 也可以以 **JSON RAW** 形式放在 body 中，如：
 ```sh
-curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList' \
+curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "page": 1,
@@ -31,7 +31,7 @@ curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList'
 
 或者以 **x-www-form-urlencoded** 形式放在 body 中，如：
 ```sh
-curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList' \
+curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 --header 'Content-Type: application/x-www-form-urlencoded' \
 --data-urlencode 'page=1' \
 --data-urlencode 'pageLength=10'
@@ -63,12 +63,14 @@ curl --location --request GET 'https://tovalua-jiecs.vercel.app/api/getItemList'
 | -2x | 鉴权相关错误 |
 | -3x | 请求的值超出范围或不合理等错误 |
 
-## 获取文章列表
+## 文章
 
-直接向 `/getItemList` 发出请求即可
+### 获取列表
+
+直接向 `/item/list` 发出请求即可
 
 ```sh
-curl --location --request GET 'https://BASE_URL/getItemList'
+curl --location --request GET 'https://BASE_URL/item/list'
 ```
 
 ### 分页

@@ -73,7 +73,7 @@ curl --location --request GET 'https://alua.deta.dev/api/item/list' \
 curl --location --request GET 'https://BASE_URL/item/list'
 ```
 
-### 分页
+#### 分页
 
 可以添加 `page` 参数来指定页数，**起始值下标为 0**
 
